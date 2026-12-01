@@ -6,6 +6,7 @@ import cart from './cart/cartSlice'
 import wishlist from './wishlist/wishlistSlice'
 import auth from './auth/authSlice'
 import orders from './orders/ordersSlice'
+import shop from './shop/shopSlice'
 
 const storage = {
   getItem: (key: string) =>
@@ -48,6 +49,7 @@ const rootReducer = combineReducers({
   wishlist: wishlist,
   auth: persistReducer(authPersistConfig, auth),
   orders: orders,
+  shop,
 });
 
 const persistedReducer = persistReducer(rootPersistConfig, rootReducer);

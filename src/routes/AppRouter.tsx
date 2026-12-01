@@ -17,6 +17,7 @@ const Cart = lazy(() => import("@pages/Cart"));
 const Wishlist = lazy(() => import("@pages/Wishlist"));
 const Account = lazy(() => import("@pages/Account"));
 const Orders = lazy(() => import("@pages/Orders"));
+const Shop = lazy(() => import("@pages/Shop"));
 
 // protected route
 import ProtectedRoute from "@components/Auth/ProtectedRoute";
@@ -126,13 +127,20 @@ const router = createBrowserRouter([
           </ProtectedRoute>
         ),
         children: [
-          { index: true,
-            element: <Account /> },
+          { index: true, element: <Account /> },
           {
             path: "orders",
             element: <Orders />,
           },
         ],
+      },
+      {
+        path: "shop",
+        element: (
+          <PageSuspenseFallBack>
+            <Shop />
+          </PageSuspenseFallBack>
+        ),
       },
     ],
   },

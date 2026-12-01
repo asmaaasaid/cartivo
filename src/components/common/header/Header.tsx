@@ -43,6 +43,9 @@ const Header = () => {
               <Nav.Link as={NavLink} to="/">
                 Home
               </Nav.Link>
+              <Nav.Link as={NavLink} to="/shop" className="nav-link">
+                shop
+              </Nav.Link>
               <Nav.Link as={NavLink} to="/categories" className="nav-link">
                 categories
               </Nav.Link>
@@ -64,13 +67,22 @@ const Header = () => {
               </>
             ) : (
               <>
-                <NavDropdown title={ `${user?.firstName} ${user?.lastName}` } id="products-dropdown">
+                <NavDropdown
+                  title={`${user?.firstName} ${user?.lastName}`}
+                  id="products-dropdown"
+                >
                   <NavDropdown.Item as={NavLink} to="/profile" end>
                     profile
                   </NavDropdown.Item>
-                  <NavDropdown.Item as={NavLink} to="profile/orders">orders</NavDropdown.Item>
+                  <NavDropdown.Item as={NavLink} to="profile/orders">
+                    orders
+                  </NavDropdown.Item>
                   <NavDropdown.Divider />
-                  <NavDropdown.Item as={NavLink} to="/" onClick={() => dispatch(authLogout())}>
+                  <NavDropdown.Item
+                    as={NavLink}
+                    to="/"
+                    onClick={() => dispatch(authLogout())}
+                  >
                     logout
                   </NavDropdown.Item>
                 </NavDropdown>
