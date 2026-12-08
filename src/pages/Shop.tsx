@@ -4,6 +4,8 @@ import Loading from "@components/feedback/Loading/Loading";
 import GridList from "@components/common/GridList/GridList";
 import Heading from "@components/common/Heading/Heading";
 import FacetFilter from "@components/shop/FacetFilter/FacetFilter";
+import PriceRangeFilter from "@components/shop/PriceRangeFilter/PriceRangeFilter";
+import RatingFilter from "@components/shop/RatingFilter/RatingFilter";
 import SortSelect from "@components/shop/SortSelect/SortSelect";
 import ShopPagination from "@components/shop/ShopPagination/ShopPagination";
 import type { TProduct } from "@customTypes/product";
@@ -20,14 +22,23 @@ const Shop = () => {
     currentPage,
     categoryOptions,
     brandOptions,
+    priceBounds,
     search,
     sort,
     selectedBrands,
     selectedCategories,
+    minPrice,
+    maxPrice,
+    minRating,
+    inStockOnly,
     hasActiveFilters,
     changeSearch,
     changeSort,
     changePage,
+    changeMinPrice,
+    changeMaxPrice,
+    changeMinRating,
+    changeInStockOnly,
     toggleBrandHandler,
     toggleCategoryHandler,
     clearFilters,
@@ -68,6 +79,27 @@ const Shop = () => {
             onToggle={toggleBrandHandler}
             searchable
           />
+
+          <PriceRangeFilter
+            min={minPrice}
+            max={maxPrice}
+            bounds={priceBounds}
+            onMinChange={changeMinPrice}
+            onMaxChange={changeMaxPrice}
+          />
+
+          <RatingFilter value={minRating} onChange={changeMinRating} />
+
+          <div className="mb-4">
+            <h6 className="fw-bold text-uppercase">Availability</h6>
+            <Form.Check
+              type="checkbox"
+              id="in-stock-only"
+              label="In stock only"
+              checked={inStockOnly}
+              onChange={(e) => changeInStockOnly(e.target.checked)}
+            />
+          </div>
         </Col>
 
         {/* النتايج */}

@@ -9,6 +9,10 @@ interface IFilters {
   search: string;
   brands: string[];
   categories: string[];
+  minPrice: number | null;
+  maxPrice: number | null;
+  minRating: number;
+  inStockOnly: boolean;
   sort: TSortOption;
   page: number;
 }
@@ -24,6 +28,10 @@ const getInitialFilters = (): IFilters => ({
   search: "",
   brands: [],
   categories: [],
+  minPrice: null,
+  maxPrice: null,
+  minRating: 0,
+  inStockOnly: false,
   sort: "default",
   page: 1,
 });
@@ -34,7 +42,6 @@ const initialState: IShopState = {
   error: null,
   filters: getInitialFilters(),
 };
-
 
 const toggleInList = (list: string[], value: string) => {
   const index = list.indexOf(value);
@@ -49,29 +56,45 @@ const shopSlice = createSlice({
   name: "shop",
   initialState,
   reducers: {
-  setSearch: (state, action: PayloadAction<string>) => {
-    state.filters.search = action.payload;
-    state.filters.page = 1;
+    setSearch: (state, action: PayloadAction<string>) => {
+      state.filters.search = action.payload;
+      state.filters.page = 1;
+    },
+    toggleBrand: (state, action: PayloadAction<string>) => {
+      toggleInList(state.filters.brands, action.payload);
+      state.filters.page = 1;
+    },
+    toggleCategory: (state, action: PayloadAction<string>) => {
+      toggleInList(state.filters.categories, action.payload);
+      state.filters.page = 1;
+    },
+    setMinPrice: (state, action: PayloadAction<number | null>) => {
+      state.filters.minPrice = action.payload;
+      state.filters.page = 1;
+    },
+    setMaxPrice: (state, action: PayloadAction<number | null>) => {
+      state.filters.maxPrice = action.payload;
+      state.filters.page = 1;
+    },
+    setMinRating: (state, action: PayloadAction<number>) => {
+      state.filters.minRating = action.payload;
+      state.filters.page = 1;
+    },
+    setInStockOnly: (state, action: PayloadAction<boolean>) => {
+      state.filters.inStockOnly = action.payload;
+      state.filters.page = 1;
+    },
+    setSort: (state, action: PayloadAction<TSortOption>) => {
+      state.filters.sort = action.payload;
+      state.filters.page = 1;
+    },
+    setPage: (state, action: PayloadAction<number>) => {
+      state.filters.page = action.payload;
+    },
+    resetFilters: (state) => {
+      state.filters = getInitialFilters();
+    },
   },
-  toggleBrand: (state, action: PayloadAction<string>) => {
-    toggleInList(state.filters.brands, action.payload);
-    state.filters.page = 1;
-  },
-  toggleCategory: (state, action: PayloadAction<string>) => {
-    toggleInList(state.filters.categories, action.payload);
-    state.filters.page = 1;
-  },
-  setSort: (state, action: PayloadAction<TSortOption>) => {
-    state.filters.sort = action.payload;
-    state.filters.page = 1;
-  },
-  setPage: (state, action: PayloadAction<number>) => {
-    state.filters.page = action.payload;
-  },
-  resetFilters: (state) => {
-    state.filters = getInitialFilters();
-  },
-},
   extraReducers: (builder) => {
     builder.addCase(actGetAllProducts.pending, (state) => {
       state.loading = "pending";
@@ -94,6 +117,10 @@ export const {
   setSearch,
   toggleBrand,
   toggleCategory,
+  setMinPrice,
+  setMaxPrice,
+  setMinRating,
+  setInStockOnly,
   setSort,
   setPage,
   resetFilters,

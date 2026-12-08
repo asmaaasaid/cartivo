@@ -1,5 +1,6 @@
 export const PAGE_SIZE = 12;
 export const UNBRANDED = "Unbranded";
+export const RATING_OPTIONS = [4, 3, 2] as const;
 
 export const SORT_OPTIONS = [
   { value: "default", label: "Featured" },

@@ -3,13 +3,19 @@ import type { RootState } from "@store/index";
 import type { TProduct } from "@customTypes/product";
 import { PAGE_SIZE, UNBRANDED } from "@store/shop/shopConstants";
 
+// ---------- input selectors  ----------
 const selectRecords = (state: RootState) => state.shop.records;
 const selectSearch = (state: RootState) => state.shop.filters.search;
 const selectBrands = (state: RootState) => state.shop.filters.brands;
 const selectCategories = (state: RootState) => state.shop.filters.categories;
+const selectMinPrice = (state: RootState) => state.shop.filters.minPrice;
+const selectMaxPrice = (state: RootState) => state.shop.filters.maxPrice;
+const selectMinRating = (state: RootState) => state.shop.filters.minRating;
+const selectInStockOnly = (state: RootState) => state.shop.filters.inStockOnly;
 const selectSort = (state: RootState) => state.shop.filters.sort;
 const selectPage = (state: RootState) => state.shop.filters.page;
 
+// ---------- ----------
 const getBrand = (product: TProduct) => product.brand || UNBRANDED;
 
 const matchesSearch = (product: TProduct, search: string) => {
@@ -28,21 +34,51 @@ const matchesSearch = (product: TProduct, search: string) => {
   return words.every((word) => haystack.includes(word));
 };
 
+const matchesPrice = (
+  product: TProduct,
+  minPrice: number | null,
+  maxPrice: number | null,
+) =>
+  (minPrice === null || product.price >= minPrice) &&
+  (maxPrice === null || product.price <= maxPrice);
+
+const matchesRating = (product: TProduct, minRating: number) =>
+  product.rating >= minRating;
+
+const matchesStock = (product: TProduct, inStockOnly: boolean) =>
+  !inStockOnly || product.max > 0;
+
 const matchesBrands = (product: TProduct, brands: string[]) =>
   brands.length === 0 || brands.includes(getBrand(product));
 
 const matchesCategories = (product: TProduct, categories: string[]) =>
   categories.length === 0 || categories.includes(product.category);
 
-const selectSearched = createSelector(
-  [selectRecords, selectSearch],
-  (records, search) => records.filter((p) => matchesSearch(p, search)),
+
+const selectBaseProducts = createSelector(
+  [
+    selectRecords,
+    selectSearch,
+    selectMinPrice,
+    selectMaxPrice,
+    selectMinRating,
+    selectInStockOnly,
+  ],
+  (records, search, minPrice, maxPrice, minRating, inStockOnly) =>
+    records.filter(
+      (p) =>
+        matchesSearch(p, search) &&
+        matchesPrice(p, minPrice, maxPrice) &&
+        matchesRating(p, minRating) &&
+        matchesStock(p, inStockOnly),
+    ),
 );
 
+
 const selectFilteredProducts = createSelector(
-  [selectSearched, selectBrands, selectCategories],
-  (searched, brands, categories) =>
-    searched.filter(
+  [selectBaseProducts, selectBrands, selectCategories],
+  (base, brands, categories) =>
+    base.filter(
       (p) => matchesBrands(p, brands) && matchesCategories(p, categories),
     ),
 );
@@ -61,7 +97,6 @@ const buildOptions = (
     counts.set(value, (counts.get(value) ?? 0) + 1);
   }
 
-
   for (const value of selected) {
     if (!counts.has(value)) counts.set(value, 0);
   }
@@ -77,20 +112,20 @@ const buildOptions = (
 };
 
 const selectCategoryOptions = createSelector(
-  [selectSearched, selectBrands, selectCategories],
-  (searched, brands, selectedCategories) =>
+  [selectBaseProducts, selectBrands, selectCategories],
+  (base, brands, selectedCategories) =>
     buildOptions(
-      searched.filter((p) => matchesBrands(p, brands)),   
+      base.filter((p) => matchesBrands(p, brands)), 
       (p) => p.category,
       selectedCategories,
     ),
 );
 
 const selectBrandOptions = createSelector(
-  [selectSearched, selectCategories, selectBrands],
-  (searched, categories, selectedBrands) =>
+  [selectBaseProducts, selectCategories, selectBrands],
+  (base, categories, selectedBrands) =>
     buildOptions(
-      searched.filter((p) => matchesCategories(p, categories)),   
+      base.filter((p) => matchesCategories(p, categories)), 
       getBrand,
       selectedBrands,
     ),
@@ -129,10 +164,23 @@ const selectTotalResults = (state: RootState) =>
 const selectTotalPages = (state: RootState) =>
   Math.max(1, Math.ceil(selectTotalResults(state) / PAGE_SIZE));
 
+const selectPriceBounds = createSelector([selectRecords], (records) => {
+  if (records.length === 0) return { min: 0, max: 0 };
+  const prices = records.map((p) => p.price);
+  return {
+    min: Math.floor(Math.min(...prices)),
+    max: Math.ceil(Math.max(...prices)),
+  };
+});
+
 export {
   selectSearch,
   selectBrands,
   selectCategories,
+  selectMinPrice,
+  selectMaxPrice,
+  selectMinRating,
+  selectInStockOnly,
   selectSort,
   selectPage,
   selectCategoryOptions,
@@ -140,4 +188,5 @@ export {
   selectPaginatedProducts,
   selectTotalResults,
   selectTotalPages,
+  selectPriceBounds,
 };
