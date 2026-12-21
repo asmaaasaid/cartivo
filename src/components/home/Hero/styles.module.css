@@ -1,0 +1,41 @@
+.hero {
+  background: linear-gradient(135deg, var(--cyan-50), var(--blue-light-1));
+  border-radius: 16px;
+  padding: 72px 24px;
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 1.15rem;
+  max-width: 560px;
+  margin: 0 auto 28px;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cta {
+  background: var(--primary);
+  color: #fff;
+  padding: 8px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cta:hover {
+  background: var(--primary-hover);
+  color: #fff;
+}

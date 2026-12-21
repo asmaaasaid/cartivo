@@ -1,0 +1,12 @@
+.scroller {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 12px;
+}
+
+.item {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}

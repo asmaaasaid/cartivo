@@ -173,6 +173,14 @@ const selectPriceBounds = createSelector([selectRecords], (records) => {
   };
 });
 
+const TOP_RATED_COUNT = 8;
+
+const selectTopRatedProducts = createSelector([selectRecords], (records) =>
+  [...records]
+    .sort((a, b) => b.rating - a.rating)
+    .slice(0, TOP_RATED_COUNT),
+);
+
 const selectProductById = (state: RootState, id: number) =>
   state.shop.records.find((product) => product.id === id);
 
@@ -193,4 +201,5 @@ export {
   selectTotalPages,
   selectPriceBounds,
   selectProductById,
+  selectTopRatedProducts,
 };

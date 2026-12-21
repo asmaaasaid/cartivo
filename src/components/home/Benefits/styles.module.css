@@ -1,0 +1,21 @@
+.benefit {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px 16px;
+  height: 100%;
+  text-align: center;
+}
+
+.benefitTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.benefitText {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin: 0;
+}

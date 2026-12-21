@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "@store/hooks";
 import { actGetAllProducts } from "@store/shop/shopSlice";
 import { selectProductById } from "@store/shop/selectors";
+import { addRecentlyViewed } from "@services/recentlyViewedStorage";
 
 const useProductDetails = () => {
   const dispatch = useAppDispatch();
@@ -14,11 +15,16 @@ const useProductDetails = () => {
   const product = useAppSelector((state) => selectProductById(state, productId));
   const status = useAppSelector((state) => state.shop.loading);
   const error = useAppSelector((state) => state.shop.error);
+  const viewedId = product?.id;
 
   useEffect(() => {
     dispatch(actGetAllProducts());
   }, [dispatch]);
 
+  useEffect(() => {
+    if (viewedId !== undefined) addRecentlyViewed(viewedId);
+  }, [viewedId]);
+  
   const loading = status === "idle" ? "pending" : status;
 
   const notFound = !isValidId || (status === "succeeded" && !product);
