@@ -1,5 +1,5 @@
 import type { TProduct } from "@customTypes/product";
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, type PayloadAction  } from "@reduxjs/toolkit";
 import { getCartTotalQuantitySelector } from "./selectors";
 import actGetProductsByItems from "./act/actGetProductsByItems";
 import type { TLoading } from "@customTypes/shared";
@@ -36,6 +36,14 @@ const cartSlice = createSlice({
       } else {
         state.items[id] = 1;
       }
+    },
+    addToCartWithQuantity: (
+      state,
+      action: PayloadAction<{ id: number; quantity: number }>,
+    ) => {
+      const { id, quantity } = action.payload;
+      if (quantity < 1) return;
+      state.items[id] = (state.items[id] ?? 0) + quantity;
     },
     cartItemChangeQuantity: (state, action) => {
       state.items[action.payload.id] = action.payload.quantity;
@@ -97,6 +105,7 @@ const cartSlice = createSlice({
 export { getCartTotalQuantitySelector, actGetProductsByItems };
 export const {
   addToCart,
+  addToCartWithQuantity,
   cartItemChangeQuantity,
   cartItemRemove,
   cartFullInfoCleanUp,

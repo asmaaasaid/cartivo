@@ -2,8 +2,15 @@ export type TReview = {
   rating: number;
   comment: string;
   date: string;
-  reviewerName: string
-}
+  reviewerName: string;
+};
+
+export type TDimensions = {
+  width: number;
+  height: number;
+  depth: number;
+};
+
 
 export type TApiProduct = {
   id: number;
@@ -19,41 +26,43 @@ export type TApiProduct = {
   thumbnail: string;
   images: string[];
   reviews?: TReview[];
-}
+  sku?: string;
+  weight?: number;
+  dimensions?: TDimensions;
+  warrantyInformation?: string;
+  shippingInformation?: string;
+  availabilityStatus?: string;
+  returnPolicy?: string;
+};
 
-
-// export type TProduct = {
-//   id: number;
-//   title: string;
-//   cat_prefix?: string;
-//   img: string;
-//   price: number;
-//   quantity?: number;
-//   max: number,
-//   isLiked?: boolean,
-//   isAuthenticated?: boolean
-// };
 
 export type TProduct = {
   id: number;
   title: string;
   description: string;
   category: string;
-  img: string;          
+  img: string;
   images: string[];
   price: number;
   discountPercentage: number;
   rating: number;
   brand?: string;
   tags: string[];
-  max: number;          
+  max: number;
   reviews?: TReview[];
+  sku?: string;
+  weight?: number;
+  dimensions?: TDimensions;
+  warrantyInformation?: string;
+  shippingInformation?: string;
+  availabilityStatus?: string;
+  returnPolicy?: string;
   quantity?: number;
   isLiked?: boolean;
   isAuthenticated?: boolean;
 };
 
-export const mapProduct = (p: TApiProduct): TProduct=>({
+export const mapProduct = (p: TApiProduct): TProduct => ({
   id: p.id,
   title: p.title,
   description: p.description,
@@ -67,4 +76,11 @@ export const mapProduct = (p: TApiProduct): TProduct=>({
   tags: p.tags,
   max: p.stock,
   reviews: p.reviews,
-})
+  sku: p.sku,
+  weight: p.weight,
+  dimensions: p.dimensions,
+  warrantyInformation: p.warrantyInformation,
+  shippingInformation: p.shippingInformation,
+  availabilityStatus: p.availabilityStatus,
+  returnPolicy: p.returnPolicy,
+});

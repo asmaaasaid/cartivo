@@ -1,6 +1,5 @@
 import { Button, Spinner, Modal } from "react-bootstrap";
 import styles from "./styles.module.css";
-// const {  productImg, cardOverlay } = styles;
 import Like from '@assets/svg/like.svg?react';
 import LikeFill from '@assets/svg/like-fill.svg?react';
 import type { TProduct } from "@customTypes/product";
@@ -70,7 +69,7 @@ const Product = memo( ({id, title, img, price, max, quantity, isLiked, isAuthent
         </Modal.Footer>
       </Modal>
    
-    <ProductInfo title={title} img={img} price={price}  >
+    <ProductInfo title={title} img={img} price={price} to={`/product/${id}`} >
       <div className={styles.wishlistBtn} onClick={likeToggleHandler}>
         {isLoading ? (
           <Spinner
@@ -83,9 +82,7 @@ const Product = memo( ({id, title, img, price, max, quantity, isLiked, isAuthent
        
       </div>
       
-      {/* <div
-        className={` ${cardOverlay}  flex-column text-center d-flex justify-content-center align-items-center `}
-      > */}
+   
         
         <p>
           {quantityReachedToMax
@@ -107,8 +104,8 @@ const Product = memo( ({id, title, img, price, max, quantity, isLiked, isAuthent
             "add to cart"
           )}
         </Button>
-      {/* </div> */}
-    </ProductInfo>
+     
+    </ProductInfo >
      </>
   );
 });

@@ -6,7 +6,9 @@ import LottieHandler from "@components/feedback/LottieHandler/LottieHandler";
 
 // Lazy load the pages
 const MainLayout = lazy(() => import("@layouts/MainLayout/MainLayout"));
-const ProfileLayout = lazy(() => import("@layouts/ProfileLayout/ProfileLayout"));
+const ProfileLayout = lazy(
+  () => import("@layouts/ProfileLayout/ProfileLayout"),
+);
 const Home = lazy(() => import("@pages/Home"));
 const Categories = lazy(() => import("@pages/Categories"));
 const Products = lazy(() => import("@pages/Products"));
@@ -18,6 +20,7 @@ const Wishlist = lazy(() => import("@pages/Wishlist"));
 const Account = lazy(() => import("@pages/Account"));
 const Orders = lazy(() => import("@pages/Orders"));
 const Shop = lazy(() => import("@pages/Shop"));
+const ProductDetails = lazy(() => import("@pages/ProductDetails"));
 
 // protected route
 import ProtectedRoute from "@components/Auth/ProtectedRoute";
@@ -139,6 +142,14 @@ const router = createBrowserRouter([
         element: (
           <PageSuspenseFallBack>
             <Shop />
+          </PageSuspenseFallBack>
+        ),
+      },
+      {
+        path: "product/:id",
+        element: (
+          <PageSuspenseFallBack>
+            <ProductDetails />
           </PageSuspenseFallBack>
         ),
       },

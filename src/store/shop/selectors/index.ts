@@ -173,6 +173,9 @@ const selectPriceBounds = createSelector([selectRecords], (records) => {
   };
 });
 
+const selectProductById = (state: RootState, id: number) =>
+  state.shop.records.find((product) => product.id === id);
+
 export {
   selectSearch,
   selectBrands,
@@ -189,4 +192,5 @@ export {
   selectTotalResults,
   selectTotalPages,
   selectPriceBounds,
+  selectProductById,
 };

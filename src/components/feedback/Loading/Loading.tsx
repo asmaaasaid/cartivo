@@ -5,12 +5,14 @@ import CartSkeleton from "../Skeletons/CartSkeleton/CartSkeleton"
 import ProductSkeleton from "../Skeletons/ProductSkeleton/ProductSkeleton"
 import LottieHandler from "../LottieHandler/LottieHandler"
 import TableSkeleton from "../Skeletons/TableSkeleton/TableSkeleton"
+import ProductDetailsSkeleton from "../Skeletons/ProductDetailsSkeleton/ProductDetailsSkeleton"
 
 const skeletonsTypes = {
     cart: CartSkeleton,
     category: CategorySkeleton,
     product: ProductSkeleton,
-    table: TableSkeleton
+    table: TableSkeleton,
+    productDetails: ProductDetailsSkeleton
 }
 type LoadingProps = {
     loading: TLoading,
